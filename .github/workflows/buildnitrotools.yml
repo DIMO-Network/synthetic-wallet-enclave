@@ -7,7 +7,7 @@ jobs:
   build_kms_tools:
     # The type of runner that the job will run on
     name: build kms tools
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - name: Checkout enclave sdk
@@ -45,7 +45,7 @@ jobs:
   build_nitro_cli:
     # The type of runner that the job will run on
     name: build nitro-cli image
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       
       - uses: actions/checkout@v3

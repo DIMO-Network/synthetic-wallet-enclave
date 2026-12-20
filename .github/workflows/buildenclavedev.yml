@@ -9,7 +9,7 @@ jobs:
   build-app:
     # The type of runner that the job will run on
     name: build-app
-    runs-on: [self-hosted]
+    runs-on: ubuntu-latest
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v3
@@ -39,7 +39,7 @@ jobs:
 
   build-enclave:
     name: build-enclave
-    runs-on: [self-hosted,enclave]
+    runs-on: ubuntu-latest
     needs: build-app
     container:
       image: dimozone/nitro-enclave-builder:latest
@@ -62,7 +62,7 @@ jobs:
   build-final-image:
     # The type of runner that the job will run on
     name: build-final-image
-    runs-on: [self-hosted]
+    runs-on: ubuntu-latest
     needs: build-enclave
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
